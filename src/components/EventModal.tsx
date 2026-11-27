@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Flame, Gift, Heart, Coins, Sparkles, Footprints } from 'lucide-react';
+import { Flame, Gift, Heart, Coins, Sparkles, Footprints, SkipForward } from 'lucide-react';
 import { MapNode, WordItem } from '../types';
 import { soundManager } from '../utils/audio';
 import { speakWord } from '../utils/speech';
@@ -13,6 +13,7 @@ interface EventModalProps {
   onHeal: () => void;
   onCollectChest: (gold: number, word?: WordItem) => void;
   onSkipRest: (rewardGold: number) => void;
+  onSkipNode?: () => void;
   onClose: () => void;
 }
 
@@ -24,6 +25,7 @@ export const EventModal: React.FC<EventModalProps> = ({
   onHeal,
   onCollectChest,
   onSkipRest,
+  onSkipNode,
   onClose,
 }) => {
   const isRest = node.type === 'rest';
@@ -130,6 +132,23 @@ export const EventModal: React.FC<EventModalProps> = ({
               <span>보상 획득 (+30 Gold)</span>
             </button>
           </>
+        )}
+
+        {onSkipNode && (
+          <div className="w-full mt-3 flex justify-end">
+            <button
+              id="event-skip-btn"
+              type="button"
+              onClick={() => {
+                soundManager.playClick();
+                onSkipNode();
+              }}
+              className="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+            >
+              <SkipForward className="w-3.5 h-3.5 text-amber-400" />
+              <span>Skip</span>
+            </button>
+          </div>
         )}
       </motion.div>
     </div>

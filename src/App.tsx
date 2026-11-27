@@ -303,6 +303,14 @@ export default function App() {
     setActiveNode(null);
   };
 
+  // Skip current node without answering (for demo / presentation)
+  const handleSkipNode = () => {
+    if (activeNode) {
+      advanceDungeonNode(activeNode);
+    }
+    setActiveNode(null);
+  };
+
   // Move forward through the dungeon tree
   const advanceDungeonNode = (clearedNode: MapNode) => {
     // Add to chosen path (Requirement 2.3: 선택한 것을 선으로 잇기)
@@ -556,6 +564,7 @@ export default function App() {
             maxHp={stats.maxHp}
             onAnswerCorrect={handleAnswerCorrect}
             onAnswerWrong={handleAnswerWrong}
+            onSkip={handleSkipNode}
             onClose={handleCloseBattleModal}
           />
         )}
@@ -570,6 +579,7 @@ export default function App() {
             onHeal={handleHeal}
             onCollectChest={handleCollectChest}
             onSkipRest={handleSkipRest}
+            onSkipNode={handleSkipNode}
             onClose={() => setActiveNode(null)}
           />
         )}

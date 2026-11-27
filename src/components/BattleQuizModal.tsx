@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Volume2, CheckCircle2, XCircle, Sparkles, Heart, HelpCircle, ArrowRight, Shield } from 'lucide-react';
+import { Volume2, CheckCircle2, XCircle, Sparkles, Heart, HelpCircle, ArrowRight, Shield, SkipForward } from 'lucide-react';
 import { MapNode, QuizQuestion, WordItem } from '../types';
 import { soundManager } from '../utils/audio';
 import { speakWord } from '../utils/speech';
@@ -16,6 +16,7 @@ interface BattleQuizModalProps {
   maxHp: number;
   onAnswerCorrect: (word: WordItem, goldEarned: number) => void;
   onAnswerWrong: (word: WordItem) => void;
+  onSkip: () => void;
   onClose: () => void;
 }
 
@@ -25,6 +26,7 @@ export const BattleQuizModal: React.FC<BattleQuizModalProps> = ({
   maxHp,
   onAnswerCorrect,
   onAnswerWrong,
+  onSkip,
   onClose,
 }) => {
   const question: QuizQuestion | undefined = node.question;
@@ -89,6 +91,11 @@ export const BattleQuizModal: React.FC<BattleQuizModalProps> = ({
   const handleContinueAfterWrong = () => {
     soundManager.playClick();
     onClose();
+  };
+
+  const handleSkip = () => {
+    soundManager.playClick();
+    onSkip();
   };
 
   return (
@@ -200,6 +207,22 @@ export const BattleQuizModal: React.FC<BattleQuizModalProps> = ({
             );
           })}
         </div>
+
+        {/* Presentation / Demo Skip Button */}
+        {!isSubmitted && (
+          <div className="mt-1 flex justify-end">
+            <button
+              id="quiz-skip-btn"
+              type="button"
+              onClick={handleSkip}
+              title="정답을 맞추지 않고 다음 층으로 건너뛰기"
+              className="px-3.5 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/80 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer"
+            >
+              <SkipForward className="w-3.5 h-3.5 text-amber-400" />
+              <span>Skip</span>
+            </button>
+          </div>
+        )}
 
         {/* Feedback Section */}
         <AnimatePresence>
